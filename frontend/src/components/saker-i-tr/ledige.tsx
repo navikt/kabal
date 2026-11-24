@@ -19,7 +19,7 @@ const COLUMNS: ColumnKeyEnum[] = [
   ColumnKeyEnum.PreviousSaksbehandler,
   ColumnKeyEnum.DatoSendtTilTr,
   ColumnKeyEnum.Open,
-  ColumnKeyEnum.Oppgavestyring,
+  ColumnKeyEnum.OppgavestyringNonFilterable,
 ];
 
 const TABLE_KEY = OppgaveTableKey.SAKER_I_TR_LEDIGE;
