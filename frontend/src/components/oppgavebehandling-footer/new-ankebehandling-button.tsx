@@ -69,7 +69,7 @@ const Popup = ({ show, close, oppgave, newBehandling, isLoading }: PopupProps) =
 
   return (
     <PopupContainer close={close} direction={Direction.RIGHT}>
-      <VStack className="w-[500px]" gap="space-16">
+      <VStack className="w-125" gap="space-16">
         <BodyText oppgave={oppgave} />
         <HStack justify="space-between">
           <Button
@@ -97,8 +97,10 @@ const useNewBehandling = (sakstype: TrygderettenSakType) => {
 
   switch (sakstype) {
     case SaksTypeEnum.ANKE_I_TRYGDERETTEN:
+    case SaksTypeEnum.ANKE_I_TRYGDERETTEN_AFTER_2027:
       return newAnkebehandling();
     case SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_I_TR:
+    case SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_I_TR_AFTER_2027:
       return newBehandlingFromTRBehandling();
   }
 };
@@ -106,8 +108,10 @@ const useNewBehandling = (sakstype: TrygderettenSakType) => {
 const getValidationType = (type: TrygderettenSakType): ValidationType => {
   switch (type) {
     case SaksTypeEnum.ANKE_I_TRYGDERETTEN:
+    case SaksTypeEnum.ANKE_I_TRYGDERETTEN_AFTER_2027:
       return ValidationType.NEW_ANKEBEHANDLING;
     case SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_I_TR:
+    case SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_I_TR_AFTER_2027:
       return ValidationType.NEW_BEHANDLING_FROM_TR_BEHANDLING;
   }
 };
@@ -119,6 +123,7 @@ interface BodyTextProps {
 const BodyText = ({ oppgave: { typeId, fagsystemId, requiresGosysOppgave } }: BodyTextProps): JSX.Element => {
   switch (typeId) {
     case SaksTypeEnum.ANKE_I_TRYGDERETTEN:
+    case SaksTypeEnum.ANKE_I_TRYGDERETTEN_AFTER_2027:
       return (
         <BodyShort className="flex flex-col gap-4">
           Denne saken er hos Trygderetten. Du kan velge å starte ny behandling av saken, men da vil «Anke i
@@ -134,6 +139,7 @@ const BodyText = ({ oppgave: { typeId, fagsystemId, requiresGosysOppgave } }: Bo
         </BodyShort>
       );
     case SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_I_TR:
+    case SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_I_TR_AFTER_2027:
       return (
         <BodyShort>
           Denne saken er hos Trygderetten. Du kan velge å starte ny behandling av saken, men da vil «Begjæring om
