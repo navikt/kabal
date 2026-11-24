@@ -8,7 +8,6 @@ export enum OppgaveListTagTypes {
   MINE_VENTENDE = 'mine-ventende',
   LEDIGE = 'ledige',
   ENHETENS_UFERDIGE = 'enhetens-uferdige',
-  ENHETENS_FERDIGE = 'enhetens-ferdige',
   ENHETENS_VENTENDE = 'enhetens-ventende',
   PERSON_AND_OPPGAVER = 'person-and-oppgaver',
   ROL_LEDIGE = 'rol-ledige',
@@ -20,6 +19,10 @@ export enum OppgaveListTagTypes {
   TR_TILDELTE = 'tr-tildelte',
   TR_LEDIGE = 'tr-ledige',
   TR_VENTENDE = 'tr-ventende',
+  LEDIGE_ANKER_AFTER_2027 = 'ledige-anker-after-2027',
+  ANKETEAM_LEDIGE = 'anketeam-ledige',
+  ANKETEAM_TILDELTE = 'anketeam-tildelte',
+  ANKETEAM_VENTENDE = 'anketeam-paa-vent',
 }
 
 export const OPPGAVELIST_TAG_TYPES = Object.values(OppgaveListTagTypes);

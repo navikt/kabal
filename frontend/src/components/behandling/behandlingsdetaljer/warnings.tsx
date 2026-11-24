@@ -18,8 +18,9 @@ export const ReturWarning = () => (
 
 export const AnkeDelvisMedholdWarning = () => (
   <WarningBox>
-    Du har valgt utfall delvis medhold. Kabal vil opprette en Anke i Trygderetten-oppgave for den delen som går videre
-    til Trygderetten. Dersom saken ikke skal videre til Trygderetten, velg utfall medhold.
+    Du har valgt utfall <UtfallTag utfallId={UtfallEnum.DELVIS_MEDHOLD} />. Kabal vil opprette en Anke i
+    Trygderetten-oppgave for den delen som går videre til Trygderetten. Dersom saken ikke skal videre til Trygderetten,
+    velg utfall medhold.
   </WarningBox>
 );
 
@@ -35,8 +36,8 @@ export const AnkeITROpphevetWarning = () => (
   <WarningBox>
     Du har valgt utfall <UtfallTag utfallId={UtfallEnum.OPPHEVET} />. Ved fullføring vil du få mulighet til å velge å
     opprette ny behandling i Kabal. Vær oppmerksom på at du kun skal velge utfall{' '}
-    <UtfallTag utfallId={UtfallEnum.OPPHEVET} />
-    dersom saken ikke skal tilbake til Trygderetten igjen, men du skal gjøre vurdering i vedtak. Dersom saken skal
-    tilbake til Trygderetten igjen, velger du <UtfallTag utfallId={UtfallEnum.HENVIST} />.
+    <UtfallTag utfallId={UtfallEnum.OPPHEVET} /> dersom saken ikke skal tilbake til Trygderetten igjen, men du skal
+    gjøre vurdering i vedtak. Dersom saken skal tilbake til Trygderetten igjen, velger du{' '}
+    <UtfallTag utfallId={UtfallEnum.HENVIST} />.
   </WarningBox>
 );
