@@ -27,8 +27,8 @@ const mockOppgave = (
   }));
 };
 
-const renderConfirmFinish = (isEkspedisjonsbrevSent?: boolean) =>
-  render(<ConfirmFinish cancel={() => undefined} isEkspedisjonsbrevSent={isEkspedisjonsbrevSent} />);
+const renderConfirmFinish = (ekspedisjonsbrevNeedsToBeSent?: boolean) =>
+  render(<ConfirmFinish cancel={() => undefined} ekspedisjonsbrevNeedsToBeSent={ekspedisjonsbrevNeedsToBeSent} />);
 
 const MUTATION_MOCK = [
   () => null,
@@ -228,7 +228,7 @@ describe('ConfirmFinish', () => {
 
       test('Shows warning and disables finish when not sent', async () => {
         mockOppgave(SaksTypeEnum.ANKE, UtfallEnum.DELVIS_MEDHOLD, false);
-        renderConfirmFinish(false);
+        renderConfirmFinish(true);
 
         expect(screen.getByText(ekspedisjonsbrevWarning)).toBeVisible();
 
@@ -247,7 +247,7 @@ describe('ConfirmFinish', () => {
 
       test('Does not show warning when already sent', async () => {
         mockOppgave(SaksTypeEnum.ANKE, UtfallEnum.DELVIS_MEDHOLD, false);
-        renderConfirmFinish(true);
+        renderConfirmFinish(false);
 
         expect(screen.queryByText(ekspedisjonsbrevWarning)).not.toBeInTheDocument();
         expect(screen.queryByRole('checkbox', { name: ekspedisjonsbrevCheckboxLabel })).not.toBeInTheDocument();
