@@ -3,9 +3,10 @@ import { Box, Button, HStack, InlineMessage } from '@navikt/ds-react';
 import { useCallback, useContext, useEffect, useState } from 'react';
 import { ValidationErrorContext } from '@/components/kvalitetsvurdering/validation-error-context';
 import { ValidationSummary } from '@/components/oppgavebehandling-footer/validation-summary';
+import { ValidationType } from '@/types/oppgavebehandling/params';
 
 export const ValidationSummaryPopup = () => {
-  const { validationSectionErrors } = useContext(ValidationErrorContext);
+  const { validationSectionErrors, validationType } = useContext(ValidationErrorContext);
   const [open, setOpen] = useState(true);
   const toggleOpen = useCallback(() => setOpen((o) => !o), []);
 
@@ -15,7 +16,7 @@ export const ValidationSummaryPopup = () => {
     }
   }, [validationSectionErrors]);
 
-  if (validationSectionErrors.length === 0) {
+  if (validationSectionErrors.length === 0 || validationType === null) {
     return null;
   }
 
@@ -23,7 +24,7 @@ export const ValidationSummaryPopup = () => {
 
   const hasErrors = validationSectionErrors.length > 0;
 
-  const statusText = hasErrors ? 'Feil i utfyllingen' : 'Under utfylling';
+  const statusText = hasErrors ? getTexts(validationType).status : 'Under utfylling';
   const statusType = hasErrors ? 'warning' : 'info';
 
   return (
@@ -47,9 +48,9 @@ interface PopupProps {
 }
 
 const Popup = ({ open, setOpen, hasErrors }: PopupProps) => {
-  const { validationSectionErrors } = useContext(ValidationErrorContext);
+  const { validationSectionErrors, validationType } = useContext(ValidationErrorContext);
 
-  if (!(open && hasErrors)) {
+  if (!(open && hasErrors) || validationType === null) {
     return null;
   }
 
@@ -71,7 +72,18 @@ const Popup = ({ open, setOpen, hasErrors }: PopupProps) => {
         className="absolute top-3 right-3 cursor-pointer"
         icon={<ChevronDownIcon />}
       />
-      <ValidationSummary sections={validationSectionErrors} />
+      <ValidationSummary sections={validationSectionErrors} heading={getTexts(validationType).heading} />
     </Box>
   );
+};
+
+const getTexts = (type: ValidationType): { status: string; heading: string } => {
+  switch (type) {
+    case ValidationType.FEILREGISTRERING:
+      return { status: 'Kan ikke feilregistrere', heading: 'Kan ikke feilregistrere behandlingen' };
+    case ValidationType.FINISH:
+    case ValidationType.NEW_ANKEBEHANDLING:
+    case ValidationType.NEW_BEHANDLING_FROM_TR_BEHANDLING:
+      return { status: 'Feil i utfyllingen', heading: 'Kan ikke fullføre behandlingen' };
+  }
 };

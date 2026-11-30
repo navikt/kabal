@@ -5,9 +5,10 @@ import { useFieldName } from '@/hooks/use-field-name';
 
 interface Props {
   sections: IValidationSection[];
+  heading?: string;
 }
 
-export const ValidationSummary = ({ sections }: Props) => {
+export const ValidationSummary = ({ sections, heading = 'Kan ikke fullføre behandlingen' }: Props) => {
   if (sections.length === 0) {
     return null;
   }
@@ -19,7 +20,7 @@ export const ValidationSummary = ({ sections }: Props) => {
   return (
     <InfoBox variant="warning">
       <Heading level="1" size="xsmall" spacing className="pr-8">
-        Kan ikke fullføre behandlingen
+        {heading}
       </Heading>
 
       <VStack as="article" gap="space-16">
