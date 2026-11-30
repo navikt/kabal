@@ -105,6 +105,7 @@ export const Buttons = ({ cancel, finishDisabled }: ButtonsProps) => {
             <TrygderettenOpphevetButtonGroup
               cancel={cancel}
               finishDisabled={finishDisabled}
+              fagsystemId={fagsystemId}
               requiresGosysOppgave={requiresGosysOppgave}
             />
           );

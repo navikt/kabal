@@ -3,7 +3,7 @@ import { BaseBulletedListPlugin, BaseListItemContentPlugin, BaseListItemPlugin }
 import { BaseTableCellPlugin, BaseTablePlugin, BaseTableRowPlugin } from '@platejs/table';
 import { BaseParagraphPlugin } from 'platejs';
 import type { DistribusjonsType } from '#shared/documents';
-import { treatAsArena } from '@/domain/treat-as-arena';
+import { treatAsArena } from '@/domain/arena-case';
 import { FULLMEKTIG_LABEL_PLACEHOLDER, FULLMEKTIG_VALUE_PLACEHOLDER } from '@/plate/components/fullmektig';
 import {
   ELEMENT_ARENA_SAKSNUMMER,

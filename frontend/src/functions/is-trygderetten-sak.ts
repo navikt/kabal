@@ -5,9 +5,9 @@ import type {
   ITrygderettsankebehandling,
 } from '@/types/oppgavebehandling/oppgavebehandling';
 
-type TrygderettenSakType = SaksTypeEnum.ANKE_I_TRYGDERETTEN | SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_I_TR;
+export type TrygderettenSakType = SaksTypeEnum.ANKE_I_TRYGDERETTEN | SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_I_TR;
 
-type TrygderettenSak = ITrygderettsankebehandling | IBegjæringOmGjenopptakITRBehandling;
+export type TrygderettenSak = ITrygderettsankebehandling | IBegjæringOmGjenopptakITRBehandling;
 
 export const isTrygderettenTypeId = (typeId: SaksTypeEnum): typeId is TrygderettenSakType =>
   typeId === SaksTypeEnum.ANKE_I_TRYGDERETTEN || typeId === SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_I_TR;
