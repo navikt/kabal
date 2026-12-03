@@ -42,7 +42,11 @@ const Loaded = ({ behandling }: { behandling: IOppgavebehandling & { trygderette
     <TextField
       label={fieldName}
       size="small"
-      onBlur={({ target }) => editSaksnummer({ oppgaveId: behandling.id, trygderettenSaksnummer: target.value })}
+      onBlur={({ target }) => {
+        const cleaned = target.value.replace(/\D/g, '');
+        setSaksnummer(cleaned);
+        editSaksnummer({ oppgaveId: behandling.id, trygderettenSaksnummer: cleaned });
+      }}
       error={validationError}
       value={saksnummer}
       onChange={({ target }) => setSaksnummer(target.value)}
