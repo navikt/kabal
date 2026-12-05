@@ -3,6 +3,7 @@ import { OppgaveTable } from '@/components/common-table-components/oppgave-table
 import { useOppgaveTableState } from '@/components/common-table-components/oppgave-table/state/state';
 import { OppgaveTableKey } from '@/components/common-table-components/oppgave-table/types';
 import { ColumnKeyEnum } from '@/components/common-table-components/types';
+import { IS_2027_OR_LATER } from '@/components/date-picker/constants';
 import { SectionWithHeading } from '@/components/section-with-heading/section-with-heading';
 import { OppgaveTableRowsPerPage } from '@/hooks/settings/use-setting';
 import { useHasAnyOfRoles } from '@/hooks/use-has-role';
@@ -12,7 +13,7 @@ import { Role } from '@/types/bruker';
 import { type CommonOppgaverParams, SortFieldEnum, SortOrderEnum } from '@/types/oppgaver';
 
 const COLUMNS: ColumnKeyEnum[] = [
-  ColumnKeyEnum.Type,
+  IS_2027_OR_LATER ? ColumnKeyEnum.AllTypes : ColumnKeyEnum.Type,
   ColumnKeyEnum.AccessYtelser,
   ColumnKeyEnum.AccessInnsendingshjemler,
   ColumnKeyEnum.Age,
