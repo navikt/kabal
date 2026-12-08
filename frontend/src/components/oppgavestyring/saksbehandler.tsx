@@ -41,7 +41,7 @@ const SaksbehandlerContent = (oppgave: IOppgave) => {
   );
 
   if (signatureIsLoading || isLoading) {
-    return <LoadingCellContent variant="rectangle" />;
+    return <LoadingCellContent />;
   }
 
   const name = signature?.customLongName ?? signature?.longName ?? null;
@@ -123,7 +123,7 @@ const SelectSaksbehandler = ({
   }
 
   if (potentialSaksbehandlereIsLoading || data === undefined) {
-    return <LoadingCellContent variant="rectangle" />;
+    return <LoadingCellContent />;
   }
 
   return (
