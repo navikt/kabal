@@ -2,7 +2,6 @@ import { ErrorMessage, VStack } from '@navikt/ds-react';
 import { addDays, addMonths } from 'date-fns';
 import { MAX_MONTHS_FROM_TODAY } from '@/components/behandling/behandlingsdetaljer/forlenget-behandlingstid/constants';
 import { validateDate } from '@/components/behandling/behandlingsdetaljer/forlenget-behandlingstid/validate';
-import { CURRENT_YEAR_IN_CENTURY } from '@/components/date-picker/constants';
 import { DatePicker } from '@/components/date-picker/date-picker';
 import { useOppgave } from '@/hooks/oppgavebehandling/use-oppgave';
 import { useSetBehandlingstidDateMutation } from '@/redux-api/forlenget-behandlingstid';
@@ -39,7 +38,6 @@ export const SetBehandlingstidDate = ({ value, id, error, setError, varselTypeIs
         }}
         value={value}
         size="small"
-        centuryThreshold={CURRENT_YEAR_IN_CENTURY}
         fromDate={data.varsletFrist === null ? new Date() : addDays(new Date(data.varsletFrist), 1)}
         toDate={addMonths(new Date(), MAX_MONTHS_FROM_TODAY)}
         width={125}

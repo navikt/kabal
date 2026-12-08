@@ -2,7 +2,6 @@ import { PencilIcon } from '@navikt/aksel-icons';
 import { Button, HStack, Tooltip } from '@navikt/ds-react';
 import { differenceInDays, parseISO } from 'date-fns';
 import { useState } from 'react';
-import { CURRENT_YEAR_IN_CENTURY } from '@/components/date-picker/constants';
 import { DatePicker } from '@/components/date-picker/date-picker';
 import { isTrygderettenTypeId } from '@/functions/is-trygderetten-sak';
 import { useHasAnyOfRoles } from '@/hooks/use-has-role';
@@ -123,7 +122,6 @@ const EditAge = ({ mottattDate, oppgaveId, closeCalendar, setUserAge, typeId }: 
       value={mottattDate}
       size="small"
       onChange={onChange}
-      centuryThreshold={CURRENT_YEAR_IN_CENTURY}
       autoFocus
     />
   );

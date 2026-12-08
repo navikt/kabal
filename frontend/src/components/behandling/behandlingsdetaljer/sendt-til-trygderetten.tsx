@@ -2,7 +2,6 @@ import { subDays } from 'date-fns';
 import { useState } from 'react';
 import { ReadOnlyDate } from '@/components/behandling/behandlingsdetaljer/read-only-date';
 import { DateContainer } from '@/components/behandling/styled-components';
-import { CURRENT_YEAR_IN_CENTURY } from '@/components/date-picker/constants';
 import { DatePicker } from '@/components/date-picker/date-picker';
 import { isTrygderettenBehandling } from '@/functions/is-trygderetten-sak';
 import { useOppgave } from '@/hooks/oppgavebehandling/use-oppgave';
@@ -55,7 +54,6 @@ export const SendtTilTrygderetten = () => {
         error={localError || error}
         id={ID}
         size="small"
-        centuryThreshold={CURRENT_YEAR_IN_CENTURY}
         warningThreshhold={subDays(new Date(), 360)}
       />
     </DateContainer>

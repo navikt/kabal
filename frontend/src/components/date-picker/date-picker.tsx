@@ -1,5 +1,5 @@
 import { DatePicker as DSDatePicker } from '@navikt/ds-react';
-import { addYears, format, isAfter, isBefore, isValid, parse, subDays, subYears } from 'date-fns';
+import { addYears, format, isAfter, isBefore, isValid, parse, startOfDay, subDays, subYears } from 'date-fns';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FORMAT, PRETTY_FORMAT } from '@/components/date-picker/constants';
 import { getFullYear, isDateParts, isEightChars, isFourChars, isSixChars } from '@/components/date-picker/helpers';
@@ -7,7 +7,6 @@ import { Warning } from '@/components/date-picker/warning';
 import { isoDateToPretty } from '@/domain/date';
 
 interface Props {
-  centuryThreshold?: number;
   disabled?: boolean;
   error?: string;
   fromDate?: Date;
@@ -39,7 +38,6 @@ export const DatePicker = ({
   toDate = new Date(),
   value,
   size,
-  centuryThreshold = 50,
   warningThreshhold,
   className,
   hideLabel,
@@ -121,7 +119,7 @@ export const DatePicker = ({
     // Prefix with reasonable century, e.g. 20 for 2022 and 19 for 1999.
     if (isDateParts(parts)) {
       const [dd, mm, yy] = parts;
-      const date = `${dd.padStart(2, '0')}.${mm.padStart(2, '0')}.${getFullYear(yy, centuryThreshold)}`;
+      const date = `${dd.padStart(2, '0')}.${mm.padStart(2, '0')}.${getFullYear(yy, toDate)}`;
       setInput(date);
       requestAnimationFrame(() => validateInput(date));
 
@@ -133,7 +131,7 @@ export const DatePicker = ({
     // 211220 -> 21.12.2020
     if (isSixChars(chars)) {
       const [d1, d2, m1, m2, y1, y2] = chars;
-      const date = `${d1}${d2}.${m1}${m2}.${getFullYear(`${y1}${y2}`, centuryThreshold)}`;
+      const date = `${d1}${d2}.${m1}${m2}.${getFullYear(`${y1}${y2}`, toDate)}`;
       setInput(date);
       requestAnimationFrame(() => validateInput(date));
 
@@ -170,7 +168,7 @@ export const DatePicker = ({
         return;
       }
 
-      if (isBefore(dateObject, fromDate)) {
+      if (isBefore(dateObject, startOfDay(fromDate))) {
         const date = format(addYears(dateObject, 1), PRETTY_FORMAT);
         setInput(date);
         requestAnimationFrame(() => validateInput(date));
@@ -186,7 +184,7 @@ export const DatePicker = ({
     }
 
     validateInput(input);
-  }, [centuryThreshold, fromDate, input, onEmptyInput, toDate, validateInput]);
+  }, [fromDate, input, onEmptyInput, toDate, validateInput]);
 
   return (
     <DSDatePicker

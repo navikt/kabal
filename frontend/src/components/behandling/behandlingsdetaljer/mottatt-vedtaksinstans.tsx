@@ -1,7 +1,6 @@
 import { subDays } from 'date-fns';
 import { ReadOnlyDate } from '@/components/behandling/behandlingsdetaljer/read-only-date';
 import { DateContainer } from '@/components/behandling/styled-components';
-import { CURRENT_YEAR_IN_CENTURY } from '@/components/date-picker/constants';
 import { DatePicker } from '@/components/date-picker/date-picker';
 import { useOppgave } from '@/hooks/oppgavebehandling/use-oppgave';
 import { useCanEditBehandling } from '@/hooks/use-can-edit';
@@ -43,7 +42,6 @@ export const MottattVedtaksinstans = () => {
         error={error}
         id={ID}
         size="small"
-        centuryThreshold={CURRENT_YEAR_IN_CENTURY}
         warningThreshhold={subDays(new Date(), 360)}
       />
     </DateContainer>
