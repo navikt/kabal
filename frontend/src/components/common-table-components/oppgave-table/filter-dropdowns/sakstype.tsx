@@ -62,7 +62,7 @@ export const SakstyperForNonAnketeam = (props: FilterDropdownProps) => (
     {...props}
     values={
       IS_2027_OR_LATER
-        ? [SaksTypeEnum.KLAGE, SaksTypeEnum.OMGJØRINGSKRAV, SaksTypeEnum.BEHANDLING_ETTER_TR_OPPHEVET]
+        ? [SaksTypeEnum.KLAGE, SaksTypeEnum.OMGJØRINGSKRAV]
         : [
             SaksTypeEnum.KLAGE,
             SaksTypeEnum.ANKE,
@@ -84,6 +84,7 @@ export const SakstyperForLedigeAnketeamOppgaver = (props: FilterDropdownProps) =
       SaksTypeEnum.ANKE_AFTER_2027,
       SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK,
       SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_AFTER_2027,
+      SaksTypeEnum.BEHANDLING_ETTER_TR_OPPHEVET,
     ]}
   />
 );

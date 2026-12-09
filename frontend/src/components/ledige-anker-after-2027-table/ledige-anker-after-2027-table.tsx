@@ -61,7 +61,7 @@ const LedigeAnkerAfter2027TableInternal = (): React.JSX.Element => {
   useTimingMeasurement('ledige_anker_after_2027_list_load_ms', !isLoading && !isLoadingSettings);
 
   return (
-    <SectionWithHeading heading="Ledige anker" size="small" level="1">
+    <SectionWithHeading heading="Ledige anker og begjæringer om gjenopptak" size="small" level="1">
       <OppgaveTable
         zebraStripes
         columns={COLUMNS}

@@ -127,6 +127,7 @@ export const ANKETEAM_SAKSTYPER = [
   SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_AFTER_2027,
   SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_I_TR,
   SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_I_TR_AFTER_2027,
+  SaksTypeEnum.BEHANDLING_ETTER_TR_OPPHEVET,
 ];
 
 export const isAnketeamSakstype = (typeId: SaksTypeEnum): boolean => ANKETEAM_SAKSTYPER.includes(typeId);
