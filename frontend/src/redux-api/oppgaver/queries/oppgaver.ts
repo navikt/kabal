@@ -1,3 +1,4 @@
+import { IS_2027_OR_LATER } from '@/components/date-picker/constants';
 import { ENVIRONMENT } from '@/environment';
 import { OppgaveListTagTypes, oppgaverApi } from '@/redux-api/oppgaver/oppgaver';
 import { SaksTypeEnum } from '@/types/kodeverk';
@@ -21,12 +22,9 @@ const DEFAULT_LEDIGE_ANKER_TYPER: SaksTypeEnum[] = [
   SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_AFTER_2027,
 ];
 
-const DEFAULT_LEDIGE_OPPGAVER_TYPER: SaksTypeEnum[] = [
-  SaksTypeEnum.KLAGE,
-  SaksTypeEnum.OMGJØRINGSKRAV,
-  SaksTypeEnum.ANKE,
-  SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK,
-];
+const DEFAULT_LEDIGE_OPPGAVER_TYPER: SaksTypeEnum[] = IS_2027_OR_LATER
+  ? [SaksTypeEnum.KLAGE, SaksTypeEnum.OMGJØRINGSKRAV]
+  : [SaksTypeEnum.KLAGE, SaksTypeEnum.OMGJØRINGSKRAV, SaksTypeEnum.ANKE, SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK];
 
 const oppgaverQuerySlice = oppgaverApi.injectEndpoints({
   overrideExisting: ENVIRONMENT.isLocal,
@@ -50,13 +48,6 @@ const oppgaverQuerySlice = oppgaverApi.injectEndpoints({
       }),
       providesTags: [OppgaveListTagTypes.LEDIGE],
     }),
-    getEnhetensFerdigstilteOppgaver: builder.query<ApiResponse, EnhetensOppgaverParams>({
-      query: ({ enhetId, ...params }) => ({
-        url: `/kabal-api/enheter/${enhetId}/oppgaver/tildelte/ferdigstilte`,
-        params,
-      }),
-      providesTags: [OppgaveListTagTypes.ENHETENS_FERDIGE],
-    }),
     getEnhetensUferdigeOppgaver: builder.query<ApiResponse, EnhetensOppgaverParams>({
       query: ({ enhetId, ...params }) => ({ url: `/kabal-search/enhet/${enhetId}/oppgaver/tildelte/uferdige`, params }),
       providesTags: [OppgaveListTagTypes.ENHETENS_UFERDIGE],
@@ -79,7 +70,10 @@ const oppgaverQuerySlice = oppgaverApi.injectEndpoints({
       }),
     }),
     getAntallLedigeOppgaverMedUtgaatteFrister: builder.query<UtgaatteApiResponse, CommonOppgaverParams>({
-      query: (params) => ({ url: '/kabal-search/antalloppgavermedutgaattefrister', params }),
+      query: ({ typer = [], ...params }) => ({
+        url: '/kabal-search/antalloppgavermedutgaattefrister',
+        params: { ...params, typer: typer.length === 0 ? DEFAULT_LEDIGE_OPPGAVER_TYPER : typer },
+      }),
     }),
     searchOppgaverByFnr: builder.query<IOppgaverResponse, string>({
       query: (query) => ({
@@ -163,7 +157,6 @@ const oppgaverQuerySlice = oppgaverApi.injectEndpoints({
 export const {
   useGetEnhetensUferdigeOppgaverQuery,
   useGetEnhetensVentendeOppgaverQuery,
-  useGetEnhetensFerdigstilteOppgaverQuery,
   useGetMineFerdigstilteOppgaverQuery,
   useGetMineUferdigeOppgaverQuery,
   useGetMineVentendeOppgaverQuery,

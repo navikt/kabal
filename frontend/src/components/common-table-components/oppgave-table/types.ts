@@ -5,7 +5,6 @@ export enum OppgaveTableKey {
   MINE_VENTENDE = 'mv',
   ENHETENS_UFERDIGE = 'eu',
   ENHETENS_VENTENDE = 'ev',
-  ENHETENS_FERDIGE = 'ef',
   ROL_LEDIGE = 'rl',
   ROL_UFERDIGE = 'ru',
   ROL_VENTENDE = 'rv',

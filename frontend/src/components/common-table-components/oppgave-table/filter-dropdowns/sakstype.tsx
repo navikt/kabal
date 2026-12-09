@@ -18,7 +18,11 @@ interface SaksTypeOption {
 export const SakstypeForLedigeNonAnkeOppgaver = (props: FilterDropdownProps) => (
   <Filter
     {...props}
-    values={[SaksTypeEnum.KLAGE, SaksTypeEnum.ANKE, SaksTypeEnum.OMGJØRINGSKRAV, SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK]}
+    values={
+      IS_2027_OR_LATER
+        ? [SaksTypeEnum.KLAGE, SaksTypeEnum.OMGJØRINGSKRAV]
+        : [SaksTypeEnum.KLAGE, SaksTypeEnum.ANKE, SaksTypeEnum.OMGJØRINGSKRAV, SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK]
+    }
   />
 );
 
@@ -84,7 +88,6 @@ export const SakstyperForLedigeAnketeamOppgaver = (props: FilterDropdownProps) =
       SaksTypeEnum.ANKE_AFTER_2027,
       SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK,
       SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_AFTER_2027,
-      SaksTypeEnum.BEHANDLING_ETTER_TR_OPPHEVET,
     ]}
   />
 );

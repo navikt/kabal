@@ -8,7 +8,6 @@ export enum OppgaveListTagTypes {
   MINE_VENTENDE = 'mine-ventende',
   LEDIGE = 'ledige',
   ENHETENS_UFERDIGE = 'enhetens-uferdige',
-  ENHETENS_FERDIGE = 'enhetens-ferdige',
   ENHETENS_VENTENDE = 'enhetens-ventende',
   PERSON_AND_OPPGAVER = 'person-and-oppgaver',
   ROL_LEDIGE = 'rol-ledige',
