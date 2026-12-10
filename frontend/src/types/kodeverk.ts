@@ -119,15 +119,15 @@ export const isAnkeTypeAfter2027 = (typeId: SaksTypeEnum): boolean =>
   typeId === SaksTypeEnum.ANKE_AFTER_2027 || typeId === SaksTypeEnum.ANKE_I_TRYGDERETTEN_AFTER_2027;
 
 export const ANKETEAM_SAKSTYPER = [
-  SaksTypeEnum.ANKE,
   SaksTypeEnum.ANKE_AFTER_2027,
-  SaksTypeEnum.ANKE_I_TRYGDERETTEN,
-  SaksTypeEnum.ANKE_I_TRYGDERETTEN_AFTER_2027,
-  SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK,
+  SaksTypeEnum.ANKE,
   SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_AFTER_2027,
-  SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_I_TR,
-  SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_I_TR_AFTER_2027,
+  SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK,
   SaksTypeEnum.BEHANDLING_ETTER_TR_OPPHEVET,
+  SaksTypeEnum.ANKE_I_TRYGDERETTEN_AFTER_2027,
+  SaksTypeEnum.ANKE_I_TRYGDERETTEN,
+  SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_I_TR_AFTER_2027,
+  SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_I_TR,
 ];
 
 export const isAnketeamSakstype = (typeId: SaksTypeEnum): boolean => ANKETEAM_SAKSTYPER.includes(typeId);

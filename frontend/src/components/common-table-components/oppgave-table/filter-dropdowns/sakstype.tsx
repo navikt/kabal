@@ -6,6 +6,7 @@ import { TABLE_HEADERS } from '@/components/common-table-components/types';
 import { IS_2027_OR_LATER } from '@/components/date-picker/constants';
 import { SearchableMultiSelect } from '@/components/searchable-select/searchable-multi-select/searchable-multi-select';
 import type { Entry } from '@/components/searchable-select/virtualized-option-list';
+import { sortSakstype } from '@/domain/sort-sakstype';
 import { ENVIRONMENT } from '@/environment';
 import { useSakstyper } from '@/simple-api-state/use-kodeverk';
 import { ANKETEAM_SAKSTYPER, SaksTypeEnum } from '@/types/kodeverk';
@@ -21,7 +22,7 @@ export const SakstypeForLedigeNonAnkeOppgaver = (props: FilterDropdownProps) => 
     values={
       IS_2027_OR_LATER
         ? [SaksTypeEnum.KLAGE, SaksTypeEnum.OMGJØRINGSKRAV]
-        : [SaksTypeEnum.KLAGE, SaksTypeEnum.ANKE, SaksTypeEnum.OMGJØRINGSKRAV, SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK]
+        : [SaksTypeEnum.KLAGE, SaksTypeEnum.OMGJØRINGSKRAV, SaksTypeEnum.ANKE, SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK]
     }
   />
 );
@@ -30,10 +31,10 @@ export const SakstypeForSakerITR = (props: FilterDropdownProps) => (
   <Filter
     {...props}
     values={[
-      SaksTypeEnum.ANKE_I_TRYGDERETTEN,
       SaksTypeEnum.ANKE_I_TRYGDERETTEN_AFTER_2027,
-      SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_I_TR,
+      SaksTypeEnum.ANKE_I_TRYGDERETTEN,
       SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_I_TR_AFTER_2027,
+      SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_I_TR,
     ]}
   />
 );
@@ -47,16 +48,16 @@ export const AllSakstyper = (props: FilterDropdownProps) => (
     {...props}
     values={[
       SaksTypeEnum.KLAGE,
-      SaksTypeEnum.ANKE,
-      SaksTypeEnum.ANKE_AFTER_2027,
       SaksTypeEnum.OMGJØRINGSKRAV,
-      SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK,
+      SaksTypeEnum.ANKE_AFTER_2027,
+      SaksTypeEnum.ANKE,
       SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_AFTER_2027,
-      SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_I_TR,
-      SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_I_TR_AFTER_2027,
+      SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK,
       SaksTypeEnum.BEHANDLING_ETTER_TR_OPPHEVET,
-      SaksTypeEnum.ANKE_I_TRYGDERETTEN,
       SaksTypeEnum.ANKE_I_TRYGDERETTEN_AFTER_2027,
+      SaksTypeEnum.ANKE_I_TRYGDERETTEN,
+      SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_I_TR_AFTER_2027,
+      SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_I_TR,
     ]}
   />
 );
@@ -69,12 +70,12 @@ export const SakstyperForNonAnketeam = (props: FilterDropdownProps) => (
         ? [SaksTypeEnum.KLAGE, SaksTypeEnum.OMGJØRINGSKRAV]
         : [
             SaksTypeEnum.KLAGE,
-            SaksTypeEnum.ANKE,
             SaksTypeEnum.OMGJØRINGSKRAV,
+            SaksTypeEnum.ANKE,
             SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK,
+            SaksTypeEnum.BEHANDLING_ETTER_TR_OPPHEVET,
             SaksTypeEnum.ANKE_I_TRYGDERETTEN,
             SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_I_TR,
-            SaksTypeEnum.BEHANDLING_ETTER_TR_OPPHEVET,
           ]
     }
   />
@@ -84,10 +85,10 @@ export const SakstyperForLedigeAnketeamOppgaver = (props: FilterDropdownProps) =
   <Filter
     {...props}
     values={[
-      SaksTypeEnum.ANKE,
       SaksTypeEnum.ANKE_AFTER_2027,
-      SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK,
+      SaksTypeEnum.ANKE,
       SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_AFTER_2027,
+      SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK,
     ]}
   />
 );
@@ -108,12 +109,12 @@ const Filter = ({ columnKey, tableKey, values }: FilterDropdownProps & { values:
     () =>
       values
         .filter((type) => !HIDE_2027_SAKSTYPER || !is2027Sakstype(type))
+        .toSorted(sortSakstype)
         .map((o) => {
           const label = sakstyper.find((s) => s.id === o)?.navn ?? o;
 
           return { value: { value: o, label }, key: o, label, plainText: label };
-        })
-        .toSorted((a, b) => a.label.localeCompare(b.label)),
+        }),
     [values, sakstyper],
   );
 
