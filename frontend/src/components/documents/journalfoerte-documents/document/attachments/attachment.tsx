@@ -29,9 +29,6 @@ import { useIsExpanded } from '@/components/documents/use-is-expanded';
 import { findDocument } from '@/domain/find-document';
 import { useOppgaveId } from '@/hooks/oppgavebehandling/use-oppgave-id';
 import { useArchivedDocumentsColumns } from '@/hooks/settings/use-archived-documents-setting';
-import { useIsFeilregistrert } from '@/hooks/use-is-feilregistrert';
-import { useIsAssignedRolAndSent } from '@/hooks/use-is-rol';
-import { useIsTildeltSaksbehandler } from '@/hooks/use-is-saksbehandler';
 import { useGetArkiverteDokumenterQuery } from '@/redux-api/oppgaver/queries/documents';
 import { type IArkivertDocument, type IArkivertDocumentVedlegg, Journalstatus } from '@/types/arkiverte-documents';
 
@@ -67,9 +64,6 @@ export const Attachment = memo(
     const cleanDragUI = useRef<() => void>(() => undefined);
     const { setDraggedJournalfoertDocuments, clearDragState, draggingEnabled } = useContext(DragAndDropContext);
     const { getSelectedDocuments } = useContext(SelectContext);
-    const isSaksbehandler = useIsTildeltSaksbehandler();
-    const isRol = useIsAssignedRolAndSent();
-    const isFeilregistrert = useIsFeilregistrert();
 
     const documents = arkiverteDokumenter?.dokumenter ?? EMPTY_ARRAY;
 
@@ -126,8 +120,7 @@ export const Attachment = memo(
       isPathSelected(documentIndex, index) ? unselectOne(accessibleIndex) : addOne(accessibleIndex);
     }, [documentIndex, index]);
 
-    const disabled = !(isSaksbehandler || isRol) || isFeilregistrert;
-    const draggingIsEnabled = draggingEnabled && !disabled && hasAccess && journalpoststatus !== Journalstatus.MOTTATT;
+    const draggingIsEnabled = draggingEnabled && hasAccess && journalpoststatus !== Journalstatus.MOTTATT;
 
     const onSelectPath = useCallback(
       (e: React.MouseEvent<HTMLDivElement>) => {
