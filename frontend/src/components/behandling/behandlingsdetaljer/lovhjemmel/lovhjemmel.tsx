@@ -15,6 +15,7 @@ import { useCanEditBehandling } from '@/hooks/use-can-edit';
 import { useLovkildeToRegistreringshjemmelForYtelse } from '@/hooks/use-kodeverk-value';
 import { useValidationError } from '@/hooks/use-validation-error';
 import { useUpdateRegistreringshjemlerMutation } from '@/redux-api/oppgaver/mutations/set-registreringshjemler';
+import type { SelectorWithRegistreringshjemler } from '@/types/kant';
 import { SaksTypeEnum } from '@/types/kodeverk';
 import type {
   Section as AnkeAfter2027Section,
@@ -200,15 +201,23 @@ const getUpdate = (ids: string[]) => ({
 
 const FTRL_4_7_FØRSTE_LEDD_PERMITTERINGSÅRSAK = '240';
 
+const getÅrsakWithValidHjemler = (
+  kvalitetsvurderingHjemler: string[],
+  { selected }: SelectorWithRegistreringshjemler,
+): SelectorWithRegistreringshjemler => ({
+  selected,
+  registreringshjemler: selected ? kvalitetsvurderingHjemler : [],
+});
+
 const getAnkeAfter2027Update = (
   ids: string[],
   omgjortIKlageomgangen: OmgjortIKlageomgangen,
 ): Pick<KvalitetsvurderingDataAnkeAfter2027, AnkeAfter2027Section.OmgjortIKlageomgangen> => ({
   omgjortIKlageomgangen: {
     ...omgjortIKlageomgangen,
-    feilILovtolkningen: { ...omgjortIKlageomgangen.feilILovtolkningen, registreringshjemler: ids },
-    feilIFaktagrunnlaget: { ...omgjortIKlageomgangen.feilIFaktagrunnlaget, registreringshjemler: ids },
-    feilIRettsanvendelsen: { ...omgjortIKlageomgangen.feilIRettsanvendelsen, registreringshjemler: ids },
+    feilILovtolkningen: getÅrsakWithValidHjemler(ids, omgjortIKlageomgangen.feilILovtolkningen),
+    feilIFaktagrunnlaget: getÅrsakWithValidHjemler(ids, omgjortIKlageomgangen.feilIFaktagrunnlaget),
+    feilIRettsanvendelsen: getÅrsakWithValidHjemler(ids, omgjortIKlageomgangen.feilIRettsanvendelsen),
   },
 });
 
@@ -218,8 +227,8 @@ const getAnkeITRAfter2027Update = (
 ): Pick<KvalitetsvurderingDataAnkeITRAfter2027, AnkeITRAfter2027Section.OmgjortIAnkeomgangen> => ({
   omgjortIAnkeomgangen: {
     ...omgjortIAnkeomgangen,
-    feilILovtolkningen: { ...omgjortIAnkeomgangen.feilILovtolkningen, registreringshjemler: ids },
-    feilIFaktagrunnlaget: { ...omgjortIAnkeomgangen.feilIFaktagrunnlaget, registreringshjemler: ids },
-    feilIRettsanvendelsen: { ...omgjortIAnkeomgangen.feilIRettsanvendelsen, registreringshjemler: ids },
+    feilILovtolkningen: getÅrsakWithValidHjemler(ids, omgjortIAnkeomgangen.feilILovtolkningen),
+    feilIFaktagrunnlaget: getÅrsakWithValidHjemler(ids, omgjortIAnkeomgangen.feilIFaktagrunnlaget),
+    feilIRettsanvendelsen: getÅrsakWithValidHjemler(ids, omgjortIAnkeomgangen.feilIRettsanvendelsen),
   },
 });

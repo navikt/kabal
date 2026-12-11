@@ -16,6 +16,7 @@ import { HelpTextCheckBox } from '@/components/kvalitetsvurdering/common/kvalite
 import { StyledRadioGroup } from '@/components/kvalitetsvurdering/common/styled-components';
 import { SectionWithHeading } from '@/components/section-with-heading/section-with-heading';
 import { useCanEditBehandling } from '@/hooks/use-can-edit';
+import type { SelectorWithRegistreringshjemler } from '@/types/kant';
 import { OmgjøringHjemlerField, Section } from '@/types/kvalitetsvurdering/anke-i-tr-after-2027';
 
 const OMGJØRING_HEADER = SECTION_LABELS[Section.OmgjortIAnkeomgangen];
@@ -35,7 +36,11 @@ export const Omgjøring = () => {
   const checked = ÅRSAKER.filter((field) => omgjortIAnkeomgangen[field].selected);
 
   const onAnswerChange = (answer: boolean) =>
-    update({ omgjortIAnkeomgangen: { ...omgjortIAnkeomgangen, vedtaketBurdeVaertOmgjortIAnkeomgangen: answer } });
+    update({
+      omgjortIAnkeomgangen: answer
+        ? { ...omgjortIAnkeomgangen, vedtaketBurdeVaertOmgjortIAnkeomgangen: true }
+        : { vedtaketBurdeVaertOmgjortIAnkeomgangen: false, ...getUnselectedÅrsaker() },
+    });
 
   const onChange = (fields: OmgjøringHjemlerField[]) => {
     const changed = ÅRSAKER.find((field) => omgjortIAnkeomgangen[field].selected !== fields.includes(field));
@@ -99,3 +104,9 @@ export const Omgjøring = () => {
     </SectionWithHeading>
   );
 };
+
+const getUnselectedÅrsaker = (): Record<OmgjøringHjemlerField, SelectorWithRegistreringshjemler> => ({
+  [OmgjøringHjemlerField.FeilILovtolkningen]: { selected: false, registreringshjemler: [] },
+  [OmgjøringHjemlerField.FeilIFaktagrunnlaget]: { selected: false, registreringshjemler: [] },
+  [OmgjøringHjemlerField.FeilIRettsanvendelsen]: { selected: false, registreringshjemler: [] },
+});
