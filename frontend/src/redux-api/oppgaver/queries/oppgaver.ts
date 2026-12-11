@@ -1,5 +1,7 @@
+import { IS_2027_OR_LATER } from '@/components/date-picker/constants';
 import { ENVIRONMENT } from '@/environment';
 import { OppgaveListTagTypes, oppgaverApi } from '@/redux-api/oppgaver/oppgaver';
+import { SaksTypeEnum } from '@/types/kodeverk';
 import type { SearchPersonResponse } from '@/types/oppgave-common';
 import type {
   ApiResponse,
@@ -12,6 +14,17 @@ import type {
   RelevantOppgaverResponse,
   UtgaatteApiResponse,
 } from '@/types/oppgaver';
+
+const DEFAULT_LEDIGE_ANKER_TYPER: SaksTypeEnum[] = [
+  SaksTypeEnum.ANKE,
+  SaksTypeEnum.ANKE_AFTER_2027,
+  SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK,
+  SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK_AFTER_2027,
+];
+
+const DEFAULT_LEDIGE_OPPGAVER_TYPER: SaksTypeEnum[] = IS_2027_OR_LATER
+  ? [SaksTypeEnum.KLAGE, SaksTypeEnum.OMGJØRINGSKRAV]
+  : [SaksTypeEnum.KLAGE, SaksTypeEnum.OMGJØRINGSKRAV, SaksTypeEnum.ANKE, SaksTypeEnum.BEGJÆRING_OM_GJENOPPTAK];
 
 const oppgaverQuerySlice = oppgaverApi.injectEndpoints({
   overrideExisting: ENVIRONMENT.isLocal,
@@ -29,15 +42,11 @@ const oppgaverQuerySlice = oppgaverApi.injectEndpoints({
       providesTags: [OppgaveListTagTypes.MINE_VENTENDE],
     }),
     getLedigeOppgaver: builder.query<ApiResponse, CommonOppgaverParams>({
-      query: (params) => ({ url: '/kabal-search/oppgaver/ledige', params }),
-      providesTags: [OppgaveListTagTypes.LEDIGE],
-    }),
-    getEnhetensFerdigstilteOppgaver: builder.query<ApiResponse, EnhetensOppgaverParams>({
-      query: ({ enhetId, ...params }) => ({
-        url: `/kabal-api/enheter/${enhetId}/oppgaver/tildelte/ferdigstilte`,
-        params,
+      query: ({ typer = [], ...params }) => ({
+        url: '/kabal-search/oppgaver/ledige',
+        params: { ...params, typer: typer.length === 0 ? DEFAULT_LEDIGE_OPPGAVER_TYPER : typer },
       }),
-      providesTags: [OppgaveListTagTypes.ENHETENS_FERDIGE],
+      providesTags: [OppgaveListTagTypes.LEDIGE],
     }),
     getEnhetensUferdigeOppgaver: builder.query<ApiResponse, EnhetensOppgaverParams>({
       query: ({ enhetId, ...params }) => ({ url: `/kabal-search/enhet/${enhetId}/oppgaver/tildelte/uferdige`, params }),
@@ -47,8 +56,24 @@ const oppgaverQuerySlice = oppgaverApi.injectEndpoints({
       query: ({ enhetId, ...params }) => ({ url: `/kabal-search/enhet/${enhetId}/oppgaver/tildelte/paavent`, params }),
       providesTags: [OppgaveListTagTypes.ENHETENS_VENTENDE],
     }),
+    getLedigeAnkerAfter2027: builder.query<ApiResponse, CommonOppgaverParams>({
+      query: ({ typer = [], ...params }) => ({
+        url: '/kabal-search/oppgaver/ledige',
+        params: { ...params, typer: typer.length === 0 ? DEFAULT_LEDIGE_ANKER_TYPER : typer },
+      }),
+      providesTags: [OppgaveListTagTypes.LEDIGE_ANKER_AFTER_2027],
+    }),
+    getAntallLedigeAnkerAfter2027MedUtgaatteFrister: builder.query<UtgaatteApiResponse, CommonOppgaverParams>({
+      query: ({ typer = [], ...params }) => ({
+        url: '/kabal-search/antalloppgavermedutgaattefrister',
+        params: { ...params, typer: typer.length === 0 ? DEFAULT_LEDIGE_ANKER_TYPER : typer },
+      }),
+    }),
     getAntallLedigeOppgaverMedUtgaatteFrister: builder.query<UtgaatteApiResponse, CommonOppgaverParams>({
-      query: (params) => ({ url: '/kabal-search/antalloppgavermedutgaattefrister', params }),
+      query: ({ typer = [], ...params }) => ({
+        url: '/kabal-search/antalloppgavermedutgaattefrister',
+        params: { ...params, typer: typer.length === 0 ? DEFAULT_LEDIGE_OPPGAVER_TYPER : typer },
+      }),
     }),
     searchOppgaverByFnr: builder.query<IOppgaverResponse, string>({
       query: (query) => ({
@@ -111,13 +136,27 @@ const oppgaverQuerySlice = oppgaverApi.injectEndpoints({
       query: (params) => ({ url: '/kabal-search/oppgaver-i-tr/paa-vent', params }),
       providesTags: [OppgaveListTagTypes.TR_VENTENDE],
     }),
+    getAnketeamLedigeOppgaver: builder.query<ApiResponse, CommonOppgaverParams>({
+      query: (params) => ({
+        url: '/kabal-search/anketeam/oppgaver/ledige',
+        params: { ...params },
+      }),
+      providesTags: [OppgaveListTagTypes.ANKETEAM_LEDIGE],
+    }),
+    getAnketeamTildelteOppgaver: builder.query<ApiResponse, CommonOppgaverParams>({
+      query: (params) => ({ url: '/kabal-search/anketeam/oppgaver/tildelte/uferdige', params }),
+      providesTags: [OppgaveListTagTypes.ANKETEAM_TILDELTE],
+    }),
+    getAnketeamVentendeOppgaver: builder.query<ApiResponse, CommonOppgaverParams>({
+      query: (params) => ({ url: '/kabal-search/anketeam/oppgaver/tildelte/paavent', params }),
+      providesTags: [OppgaveListTagTypes.ANKETEAM_VENTENDE],
+    }),
   }),
 });
 
 export const {
   useGetEnhetensUferdigeOppgaverQuery,
   useGetEnhetensVentendeOppgaverQuery,
-  useGetEnhetensFerdigstilteOppgaverQuery,
   useGetMineFerdigstilteOppgaverQuery,
   useGetMineUferdigeOppgaverQuery,
   useGetMineVentendeOppgaverQuery,
@@ -140,4 +179,9 @@ export const {
   useGetTildelteOppgaverITRQuery,
   useGetLedigeOppgaverITRQuery,
   useGetVentendeOppgaverITRQuery,
+  useGetLedigeAnkerAfter2027Query,
+  useGetAntallLedigeAnkerAfter2027MedUtgaatteFristerQuery,
+  useGetAnketeamLedigeOppgaverQuery,
+  useGetAnketeamTildelteOppgaverQuery,
+  useGetAnketeamVentendeOppgaverQuery,
 } = oppgaverQuerySlice;

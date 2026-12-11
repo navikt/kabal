@@ -1,6 +1,5 @@
 import { useContext } from 'react';
 import { StaticDataContext } from '@/components/app/static-data-context';
-import { EnhetensFerdigstilteOppgaverTable } from '@/components/enhetens-ferdigstilte-oppgaver-table /enhetens-ferdigstilte-oppgaver-table';
 import { EnhetensOppgaverPaaVentTable } from '@/components/enhetens-oppgaver-paa-vent-table/enhetens-oppgaver-paa-vent-table';
 import { EnhetensOppgaverTable } from '@/components/enhetens-oppgaver-table/enhetens-oppgaver-table';
 import { ReturnerteRolOppgaverTable } from '@/components/rol/returnerte-table';
@@ -16,8 +15,6 @@ export const OppgavestyringPage = () => {
       <EnhetensOppgaverTable />
 
       <EnhetensOppgaverPaaVentTable />
-
-      <EnhetensFerdigstilteOppgaverTable />
 
       <RolOppgaverTable />
 
