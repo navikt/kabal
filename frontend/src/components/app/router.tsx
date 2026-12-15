@@ -84,7 +84,7 @@ export const Router = () => (
         <Route path="sok" element={<SearchPage />} />
       </Route>
 
-      <Route element={<ProtectedRoute roles={[Role.KABAL_MALTEKSTREDIGERING]} />}>
+      <Route element={<ProtectedRoute roles={[Role.KABAL_MALTEKSTREDIGERING, Role.KABAL_ADMIN]} />}>
         <Route
           path={`${TEXT_TYPE_BASE_PATH[MALTEKSTSEKSJON_TYPE]}/:lang/:id/versjoner/:maltekstseksjonVersionId/tekster/:textId`}
           element={<MaltekstseksjonerPage />}
@@ -123,7 +123,7 @@ export const Router = () => (
         />
       </Route>
 
-      <Route element={<ProtectedRoute roles={[Role.KABAL_FAGTEKSTREDIGERING]} />}>
+      <Route element={<ProtectedRoute roles={[Role.KABAL_FAGTEKSTREDIGERING, Role.KABAL_ADMIN]} />}>
         <Route
           path={`${TEXT_TYPE_BASE_PATH[GOD_FORMULERING_TYPE]}/:lang/:id/versjoner/:versionId`}
           element={<GodeFormuleringerPage />}

@@ -45,23 +45,32 @@ export const Nav = () => (
         <GavelIcon aria-hidden /> Saker i Trygderetten
       </NavItem>
 
-      <NavItem to={`/maltekstseksjoner?${DEFAULT_STATUS_FILTER}`} roles={[Role.KABAL_MALTEKSTREDIGERING]}>
+      <NavItem
+        to={`/maltekstseksjoner?${DEFAULT_STATUS_FILTER}`}
+        roles={[Role.KABAL_MALTEKSTREDIGERING, Role.KABAL_ADMIN]}
+      >
         <PuzzlePieceIcon aria-hidden /> Maltekstseksjoner
       </NavItem>
 
-      <NavItem to={`/maltekster?${DEFAULT_STATUS_FILTER}`} roles={[Role.KABAL_MALTEKSTREDIGERING]}>
+      <NavItem to={`/maltekster?${DEFAULT_STATUS_FILTER}`} roles={[Role.KABAL_MALTEKSTREDIGERING, Role.KABAL_ADMIN]}>
         <FileIcon aria-hidden /> Maltekster
       </NavItem>
 
-      <NavItem to={`/redigerbare-maltekster?${DEFAULT_STATUS_FILTER}`} roles={[Role.KABAL_MALTEKSTREDIGERING]}>
+      <NavItem
+        to={`/redigerbare-maltekster?${DEFAULT_STATUS_FILTER}`}
+        roles={[Role.KABAL_MALTEKSTREDIGERING, Role.KABAL_ADMIN]}
+      >
         <FileTextIcon aria-hidden /> Redigerbare maltekster
       </NavItem>
 
-      <NavItem to={`/gode-formuleringer?${DEFAULT_STATUS_FILTER}`} roles={[Role.KABAL_FAGTEKSTREDIGERING]}>
+      <NavItem
+        to={`/gode-formuleringer?${DEFAULT_STATUS_FILTER}`}
+        roles={[Role.KABAL_FAGTEKSTREDIGERING, Role.KABAL_ADMIN]}
+      >
         <LightBulbIcon aria-hidden /> Gode formuleringer
       </NavItem>
 
-      <NavItem to={`/regelverk?${DEFAULT_STATUS_FILTER}`} roles={[Role.KABAL_FAGTEKSTREDIGERING]}>
+      <NavItem to={`/regelverk?${DEFAULT_STATUS_FILTER}`} roles={[Role.KABAL_FAGTEKSTREDIGERING, Role.KABAL_ADMIN]}>
         <GavelSoundBlockIcon aria-hidden /> Regelverk
       </NavItem>
 
