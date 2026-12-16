@@ -61,7 +61,7 @@ export const LedigeAnkerTable = () => (
     useQuery={useGetAnketeamLedigeOppgaverQuery}
     columns={[
       ColumnKeyEnum.TypeForLedigeAnketeamOppgaver,
-      ColumnKeyEnum.AllYtelser,
+      ColumnKeyEnum.UserYtelser,
       ColumnKeyEnum.AllInnsendingshjemler,
       ColumnKeyEnum.RelevantOppgaver,
       ColumnKeyEnum.Saksnummer,
@@ -84,7 +84,7 @@ export const TildelteAnkerTable = () => (
     useQuery={useGetAnketeamTildelteOppgaverQuery}
     columns={[
       ColumnKeyEnum.TypeForAnkerAfter2027,
-      ColumnKeyEnum.AllYtelser,
+      ColumnKeyEnum.UserYtelser,
       ColumnKeyEnum.AllInnsendingshjemler,
       ColumnKeyEnum.RelevantOppgaver,
       ColumnKeyEnum.Saksnummer,
@@ -108,7 +108,7 @@ export const AnkerPåVentTable = () => (
     useQuery={useGetAnketeamVentendeOppgaverQuery}
     columns={[
       ColumnKeyEnum.TypeForAnkerAfter2027,
-      ColumnKeyEnum.AllYtelser,
+      ColumnKeyEnum.UserYtelser,
       ColumnKeyEnum.AllInnsendingshjemler,
       ColumnKeyEnum.RelevantOppgaver,
       ColumnKeyEnum.Saksnummer,
