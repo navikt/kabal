@@ -66,6 +66,10 @@ export interface ISetUtfallResponse extends ISetExtraUtfallResponse {
   utfallId: UtfallEnum | null;
 }
 
+export interface SetSaksnummerHosTrResponse extends IModifiedResponse {
+  trygderettenSaksnummerIsDuplicate: boolean;
+}
+
 export enum HistoryEventTypes {
   TILDELING = 'TILDELING',
   MEDUNDERSKRIVER = 'MEDUNDERSKRIVER',

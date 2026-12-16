@@ -2,12 +2,12 @@ import { ENVIRONMENT } from '@/environment';
 import { oppgaverApi } from '@/redux-api/oppgaver/oppgaver';
 import { behandlingerQuerySlice } from '@/redux-api/oppgaver/queries/behandling/behandling';
 import type { ISaksnummerHosTrygderettenParams } from '@/types/oppgavebehandling/params';
-import type { IModifiedResponse } from '@/types/oppgavebehandling/response';
+import type { SetSaksnummerHosTrResponse } from '@/types/oppgavebehandling/response';
 
 const setRegistreringshjemlerMutationSlice = oppgaverApi.injectEndpoints({
   overrideExisting: ENVIRONMENT.isLocal,
   endpoints: (builder) => ({
-    setSaksnummerHosTrygderetten: builder.mutation<IModifiedResponse, ISaksnummerHosTrygderettenParams>({
+    setSaksnummerHosTrygderetten: builder.mutation<SetSaksnummerHosTrResponse, ISaksnummerHosTrygderettenParams>({
       query: ({ oppgaveId, ...body }) => ({
         url: `/kabal-api/behandlinger/${oppgaveId}/trygderettensaksnummer`,
         method: 'PUT',

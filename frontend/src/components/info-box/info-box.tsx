@@ -9,7 +9,7 @@ import { InfoCard } from '@navikt/ds-react';
 
 type Variant = Extract<NonNullable<InfoCardProps['data-color']>, 'info' | 'success' | 'warning' | 'danger'>;
 
-interface AlertProps extends Pick<InfoCardProps, 'children' | 'className' | 'contentEditable'> {
+interface AlertProps extends Pick<InfoCardProps, 'children' | 'className' | 'contentEditable' | 'role'> {
   variant: Variant;
   size?: InfoCardProps['size'];
 }
