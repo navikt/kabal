@@ -85,10 +85,7 @@ export interface SystemNotification extends BaseKabalNotification<NotificationTy
 }
 
 export type KabalNotification =
-  | MessageNotification
-  | LostAccessNotification
-  | GainedAccessNotification
-  | SystemNotification;
+  MessageNotification | LostAccessNotification | GainedAccessNotification | SystemNotification;
 
 export type KabalNotificationEvent = KabalNotification & TracedEvent;
 

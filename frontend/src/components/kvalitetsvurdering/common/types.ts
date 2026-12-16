@@ -15,9 +15,7 @@ import type { IOppgavebehandling } from '@/types/oppgavebehandling/oppgavebehand
 type Kvalitetsvurdering = KvalitetsvurderingV3 | IKvalitetsvurderingAnkeAfter2027 | IKvalitetsvurderingAnkeITRAfter2027;
 
 type KvalitetsvurderingData =
-  | KvalitetsvurderingDataV3
-  | KvalitetsvurderingDataAnkeAfter2027
-  | KvalitetsvurderingDataAnkeITRAfter2027;
+  KvalitetsvurderingDataV3 | KvalitetsvurderingDataAnkeAfter2027 | KvalitetsvurderingDataAnkeITRAfter2027;
 
 export interface LoadingState {
   oppgave: undefined;

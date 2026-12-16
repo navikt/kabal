@@ -220,10 +220,7 @@ export interface IBegjæringOmGjenopptakAfter2027Behandling extends IOppgavebeha
 }
 
 export type KantBehandling =
-  | IAnkeAfter2027Behandling
-  | IAnkeITRAfter2027Behandling
-  | ITrygderettsankebehandling
-  | IKantAnkebehandling;
+  IAnkeAfter2027Behandling | IAnkeITRAfter2027Behandling | ITrygderettsankebehandling | IKantAnkebehandling;
 
 export type KakaBehandling = IKlagebehandling | IKakaAnkebehandling;
 

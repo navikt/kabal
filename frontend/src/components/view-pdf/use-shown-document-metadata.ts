@@ -20,8 +20,7 @@ import {
 import { DocumentTypeEnum, type IMergedDocumentsResponse } from '@/types/documents/documents';
 
 type DocumentData =
-  | { inlineUrl: string; tabUrl: string; tabId: string }
-  | { inlineUrl: undefined; tabUrl: undefined; tabId: undefined };
+  { inlineUrl: string; tabUrl: string; tabId: string } | { inlineUrl: undefined; tabUrl: undefined; tabId: undefined };
 
 export const useShownDocumentMetadata = (
   oppgaveId: string | typeof skipToken,
