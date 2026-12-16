@@ -94,8 +94,7 @@ export const useDocumentsAvsenderMottaker = () =>
   useJsonSetting<string[]>(useOppgavePath('tabs/documents/filters/avsender_mottaker'));
 
 export type ArchivedDocumentsSortColumn =
-  | ArchivedDocumentsColumn.DATO_OPPRETTET
-  | ArchivedDocumentsColumn.DATO_SORTERING;
+  ArchivedDocumentsColumn.DATO_OPPRETTET | ArchivedDocumentsColumn.DATO_SORTERING;
 
 export interface ArchivedDocumentsSort {
   order: SortOrder;

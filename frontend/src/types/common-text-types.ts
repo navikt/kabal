@@ -115,7 +115,4 @@ export const REGELVERK_TYPE = 'REGELVERK';
 export const GOD_FORMULERING_TYPE = 'GOD_FORMULERING';
 export const MALTEKSTSEKSJON_TYPE = 'MALTEKSTSEKSJON';
 export type TextTypes =
-  | RichTextTypes
-  | typeof REGELVERK_TYPE
-  | typeof GOD_FORMULERING_TYPE
-  | typeof MALTEKSTSEKSJON_TYPE;
+  RichTextTypes | typeof REGELVERK_TYPE | typeof GOD_FORMULERING_TYPE | typeof MALTEKSTSEKSJON_TYPE;

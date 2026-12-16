@@ -118,9 +118,7 @@ export interface FinishWithUpdateInGosysAvslutt extends FinishWithUpdateInGosysB
 }
 
 export type IFinishWithUpdateInGosys =
-  | FinishWithUpdateInGosysIgnore
-  | FinishWithUpdateInGosysUpdate
-  | FinishWithUpdateInGosysAvslutt;
+  FinishWithUpdateInGosysIgnore | FinishWithUpdateInGosysUpdate | FinishWithUpdateInGosysAvslutt;
 
 interface IDefaultFinishOppgavebehandlingParams {
   oppgaveId: string;
