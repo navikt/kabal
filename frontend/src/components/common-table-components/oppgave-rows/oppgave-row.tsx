@@ -16,6 +16,7 @@ import { Rol } from '@/components/common-table-components/rol';
 import { RolFlowStateLabel } from '@/components/common-table-components/rol-flow-state-label';
 import { RolTildeling } from '@/components/common-table-components/rol-tildeling';
 import { SakenGjelderFnr, SakenGjelderName } from '@/components/common-table-components/saken-gjelder';
+import { SakenGjelderBeskyttetStatusTags } from '@/components/common-table-components/saken-gjelder-beskyttet-status-tags';
 import { ColumnKeyEnum } from '@/components/common-table-components/types';
 import { Ytelse } from '@/components/common-table-components/ytelse';
 import { CopySaksnummerButton } from '@/components/copy-button/copy-saksnummer-button';
@@ -307,6 +308,12 @@ const getColumns = (columnKeys: ColumnKeyEnum[], oppgave: IOppgave) =>
           </Table.DataCell>
         );
       }
+      case ColumnKeyEnum.SakenGjelderBeskyttetStatusTags:
+        return (
+          <Table.DataCell key={key}>
+            <SakenGjelderBeskyttetStatusTags statusList={oppgave.sakenGjelderBeskyttetStatusList} />
+          </Table.DataCell>
+        );
     }
 
     return <Table.DataCell key={key} />;

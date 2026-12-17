@@ -21,6 +21,7 @@ const COLUMNS: ColumnKeyEnum[] = [
   ColumnKeyEnum.TypeForLedigeAnketeamOppgaver,
   ColumnKeyEnum.UserYtelser,
   ColumnKeyEnum.UserInnsendingshjemler,
+  ColumnKeyEnum.SakenGjelderBeskyttetStatusTags,
   ColumnKeyEnum.Age,
   ColumnKeyEnum.Deadline,
   ColumnKeyEnum.Open,

@@ -1,5 +1,6 @@
 import { FlowerPetalFallingIcon } from '@navikt/aksel-icons';
 import { HStack, Tag, type TagProps } from '@navikt/ds-react';
+import { PART_STATUS_COLORS, PART_STATUS_NAMES } from '@/components/part-status-list/part-status';
 import { isoDateToPretty } from '@/domain/date';
 import { type IOrganizationStatus, type IPart, type IPersonStatus, PartStatusEnum } from '@/types/oppgave-common';
 
@@ -26,50 +27,13 @@ interface IStatusProps {
   size?: TagProps['size'];
 }
 
-const PartStatus = ({ status, size }: IStatusProps) => {
-  const color = STATUS_COLOR[status.status];
-
-  if (status.date === null) {
-    return (
-      <Tag data-color={color} size={size}>
-        {STATUS_NAMES[status.status]}
-      </Tag>
-    );
-  }
-
-  return (
-    <Tag data-color={color} size={size}>
-      {STATUS_NAMES[status.status]} ({isoDateToPretty(status.date)})
-    </Tag>
-  );
-};
-
-const STATUS_NAMES: Record<PartStatusEnum, React.ReactNode> = {
-  [PartStatusEnum.DEAD]: (
-    <>
-      <FlowerPetalFallingIcon aria-hidden /> Død
-    </>
-  ),
-  [PartStatusEnum.DELETED]: 'Avviklet',
-  [PartStatusEnum.EGEN_ANSATT]: 'Egen ansatt',
-  [PartStatusEnum.VERGEMAAL]: 'Vergemål',
-  [PartStatusEnum.FULLMAKT]: 'Fullmakt',
-  [PartStatusEnum.FORTROLIG]: 'Fortrolig',
-  [PartStatusEnum.STRENGT_FORTROLIG]: 'Strengt fortrolig',
-  [PartStatusEnum.RESERVERT_I_KRR]: 'Reservert i KRR',
-  [PartStatusEnum.DELT_ANSVAR]: 'Delt ansvar',
-  [PartStatusEnum.FALSK_ID]: 'Falsk identitet',
-};
-
-const STATUS_COLOR: Record<PartStatusEnum, TagProps['data-color']> = {
-  [PartStatusEnum.DEAD]: 'danger',
-  [PartStatusEnum.DELETED]: 'danger',
-  [PartStatusEnum.EGEN_ANSATT]: 'warning',
-  [PartStatusEnum.VERGEMAAL]: 'success',
-  [PartStatusEnum.FULLMAKT]: 'success',
-  [PartStatusEnum.FORTROLIG]: 'info',
-  [PartStatusEnum.STRENGT_FORTROLIG]: 'meta-purple',
-  [PartStatusEnum.RESERVERT_I_KRR]: 'warning',
-  [PartStatusEnum.DELT_ANSVAR]: 'info',
-  [PartStatusEnum.FALSK_ID]: 'danger',
-};
+const PartStatus = ({ status, size }: IStatusProps) => (
+  <Tag
+    data-color={PART_STATUS_COLORS[status.status]}
+    size={size}
+    icon={status.status === PartStatusEnum.DEAD ? <FlowerPetalFallingIcon aria-hidden /> : undefined}
+  >
+    {PART_STATUS_NAMES[status.status]}
+    {status.date === null ? null : ` (${isoDateToPretty(status.date)})`}
+  </Tag>
+);

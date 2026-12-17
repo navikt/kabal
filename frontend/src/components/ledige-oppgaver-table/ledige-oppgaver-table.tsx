@@ -20,6 +20,7 @@ const COLUMNS: ColumnKeyEnum[] = [
   ColumnKeyEnum.Type,
   ColumnKeyEnum.UserYtelser,
   ColumnKeyEnum.UserInnsendingshjemler,
+  ColumnKeyEnum.SakenGjelderBeskyttetStatusTags,
   ColumnKeyEnum.Age,
   ColumnKeyEnum.Deadline,
   ColumnKeyEnum.VarsletFrist,

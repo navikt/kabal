@@ -1,6 +1,6 @@
 import type { INavEmployee, INavEmployeeWithEnhet } from '@/types/bruker';
 import type { SaksTypeEnum, UtfallEnum } from '@/types/kodeverk';
-import type { IMedunderskriver, IRol, ISattPåVent } from '@/types/oppgave-common';
+import type { BeskyttetStatus, IMedunderskriver, IRol, ISattPåVent } from '@/types/oppgave-common';
 
 /** DateTime */
 type DateString = string;
@@ -64,6 +64,7 @@ export interface IOppgave {
    */
   datoSendtTilTR: DateString | null;
   previousSaksbehandler: INavEmployee | null;
+  sakenGjelderBeskyttetStatusList: BeskyttetStatus[];
 }
 
 export enum SortFieldEnum {
