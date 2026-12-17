@@ -43,6 +43,7 @@ export enum ColumnKeyEnum {
   FlowStatesWithSelf = 38,
   KrolStyring = 40,
   KrolStyringNonFilterable = 41,
+  SakenGjelderBeskyttetStatusTags = 45,
 }
 
 export const TABLE_HEADERS = {
@@ -90,4 +91,5 @@ export const TABLE_HEADERS = {
   [ColumnKeyEnum.AccessRegistreringshjemler]: 'Registreringshjemler',
   [ColumnKeyEnum.KrolStyring]: 'Rådgivende overlege',
   [ColumnKeyEnum.KrolStyringNonFilterable]: 'Rådgivende overlege',
+  [ColumnKeyEnum.SakenGjelderBeskyttetStatusTags]: null,
 };

@@ -147,10 +147,9 @@ export interface ISakenGjelder extends IPersonPart {
   protectedFamilyMembers: FamilyMember[];
 }
 
-export type IFamilyMemberStatus = Extract<
-  IPersonStatus,
-  { status: PartStatusEnum.FORTROLIG | PartStatusEnum.STRENGT_FORTROLIG | PartStatusEnum.EGEN_ANSATT }
->;
+export type BeskyttetStatus = PartStatusEnum.FORTROLIG | PartStatusEnum.STRENGT_FORTROLIG | PartStatusEnum.EGEN_ANSATT;
+
+export type IFamilyMemberStatus = Extract<IPersonStatus, { status: BeskyttetStatus }>;
 
 export interface FamilyMember {
   identifikator: string;

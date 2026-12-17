@@ -1,6 +1,6 @@
 import { HStack, Tag, type TagProps } from '@navikt/ds-react';
-import type { IFamilyMemberStatus, ISakenGjelder } from '@/types/oppgave-common';
-import { PartStatusEnum } from '@/types/oppgave-common';
+import { PART_STATUS_COLORS, PART_STATUS_NAMES } from '@/components/part-status-list/part-status';
+import type { BeskyttetStatus, IFamilyMemberStatus, ISakenGjelder } from '@/types/oppgave-common';
 
 interface Props extends Pick<ISakenGjelder, 'protectedFamilyMembers'>, Pick<TagProps, 'size'> {}
 
@@ -14,32 +14,20 @@ export const ProtectedFamilyMemberStatuses = ({ protectedFamilyMembers, size }: 
   return (
     <HStack gap="space-4" wrap>
       {statuses.map((status) => (
-        <Tag key={status} data-color={STATUS_COLOR[status]} size={size}>
-          {STATUS_NAMES[status]} (familieforhold)
+        <Tag key={status} data-color={PART_STATUS_COLORS[status]} size={size}>
+          {PART_STATUS_NAMES[status]} (familieforhold)
         </Tag>
       ))}
     </HStack>
   );
 };
 
-const getUniqueStatuses = (statuses: IFamilyMemberStatus[]): IFamilyMemberStatus['status'][] => {
-  const unique = new Set<IFamilyMemberStatus['status']>();
+const getUniqueStatuses = (statuses: IFamilyMemberStatus[]): BeskyttetStatus[] => {
+  const unique = new Set<BeskyttetStatus>();
 
   for (const { status } of statuses) {
     unique.add(status);
   }
 
   return unique.values().toArray();
-};
-
-const STATUS_NAMES: Record<IFamilyMemberStatus['status'], string> = {
-  [PartStatusEnum.EGEN_ANSATT]: 'Egen ansatt',
-  [PartStatusEnum.FORTROLIG]: 'Fortrolig',
-  [PartStatusEnum.STRENGT_FORTROLIG]: 'Strengt fortrolig',
-};
-
-const STATUS_COLOR: Record<IFamilyMemberStatus['status'], TagProps['data-color']> = {
-  [PartStatusEnum.EGEN_ANSATT]: 'warning',
-  [PartStatusEnum.FORTROLIG]: 'info',
-  [PartStatusEnum.STRENGT_FORTROLIG]: 'meta-purple',
 };
