@@ -52,13 +52,15 @@ export const RETTENS_SAMMENSETNING_LABELS: Record<RettensSammensetningField, str
 
 export enum RettensSammensetning {
   OrdinærRett = 'ORDINAER_RETT',
-  TreJuridiskeMedlemmer = 'TRE_JURIDISKE_MEDLEMMER',
+  TreJuridiskeMedlemmerTredjeLedd = 'TRE_JURIDISKE_MEDLEMMER_TRRL_7_TREDJE_LEDD',
+  TreJuridiskeMedlemmerSjetteLedd = 'TRE_JURIDISKE_MEDLEMMER_TRRL_7_SJETTE_LEDD',
   FemMedlemmer = 'FEM_MEDLEMMER',
 }
 
 export const RETTENS_SAMMENSETNING_VALG_LABELS: Record<RettensSammensetning, string> = {
   [RettensSammensetning.OrdinærRett]: 'Ordinær rett',
-  [RettensSammensetning.TreJuridiskeMedlemmer]: 'Tre juridiske medlemmer',
+  [RettensSammensetning.TreJuridiskeMedlemmerTredjeLedd]: 'Tre juridiske medlemmer (trrl. § 7 tredje ledd)',
+  [RettensSammensetning.TreJuridiskeMedlemmerSjetteLedd]: 'Tre juridiske medlemmer (trrl. § 7 sjette ledd)',
   [RettensSammensetning.FemMedlemmer]: 'Fem medlemmer',
 };
 
