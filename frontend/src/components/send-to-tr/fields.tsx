@@ -1,7 +1,7 @@
 import { HStack, Label, TextField, VStack } from '@navikt/ds-react';
 import { parse } from 'date-fns';
 import { type Dispatch, memo, type SetStateAction, useCallback, useMemo } from 'react';
-import { FORMAT } from '@/components/date-picker/constants';
+import { FIVE_YEARS_AGO, FORMAT } from '@/components/date-picker/constants';
 import { DatePicker } from '@/components/date-picker/date-picker';
 import { InfoBox } from '@/components/info-box/info-box';
 import { SearchableMultiSelect } from '@/components/searchable-select/searchable-multi-select/searchable-multi-select';
@@ -97,6 +97,7 @@ export const Fields = ({ formFields, setFormFields, hjemler, errors }: FieldsPro
             width={160}
             toDate={mottattKlageinstansToDate}
             error={fieldsErrors[SAK_MOTTATT_KLAGEINSTANS_ID]}
+            fromDate={FIVE_YEARS_AGO}
           />
         </div>
         <div className="w-48">
@@ -107,7 +108,7 @@ export const Fields = ({ formFields, setFormFields, hjemler, errors }: FieldsPro
             value={sendtTilTrygderetten}
             size="small"
             width={160}
-            fromDate={sendtTilTrygderettenFromDate}
+            fromDate={sendtTilTrygderettenFromDate ?? FIVE_YEARS_AGO}
             error={fieldsErrors[SENDT_TIL_TRYGDERETTEN_ID]}
           />
         </div>

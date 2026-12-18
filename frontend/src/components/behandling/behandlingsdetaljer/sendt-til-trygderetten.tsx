@@ -1,7 +1,7 @@
-import { subDays } from 'date-fns';
 import { useState } from 'react';
 import { ReadOnlyDate } from '@/components/behandling/behandlingsdetaljer/read-only-date';
 import { DateContainer } from '@/components/behandling/styled-components';
+import { ALMOST_ONE_YEAR_AGO, FIVE_YEARS_AGO, TWO_YEARS_AGO } from '@/components/date-picker/constants';
 import { DatePicker } from '@/components/date-picker/date-picker';
 import { isTrygderettenBehandling } from '@/functions/is-trygderetten-sak';
 import { useOppgave } from '@/hooks/oppgavebehandling/use-oppgave';
@@ -54,7 +54,9 @@ export const SendtTilTrygderetten = () => {
         error={localError || error}
         id={ID}
         size="small"
-        warningThreshhold={subDays(new Date(), 360)}
+        warningThreshold={ALMOST_ONE_YEAR_AGO}
+        dangerThreshold={TWO_YEARS_AGO}
+        fromDate={FIVE_YEARS_AGO}
       />
     </DateContainer>
   );

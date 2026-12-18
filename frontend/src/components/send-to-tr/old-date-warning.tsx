@@ -1,5 +1,5 @@
-import { isValid, min, parse, subDays } from 'date-fns';
-import { FORMAT } from '@/components/date-picker/constants';
+import { isValid, min, parse } from 'date-fns';
+import { FORMAT, THREE_YEARS_AGO, TWO_YEARS_AGO } from '@/components/date-picker/constants';
 import { Warning } from '@/components/date-picker/warning';
 
 interface Props {
@@ -20,5 +20,12 @@ export const OldDateWarning = ({ dates }: Props) => {
     return isValid(date) ? [date] : [];
   });
 
-  return <Warning date={parsed.length === 0 ? undefined : min(parsed)} threshhold={subDays(now, 360)} />;
+  // https://nav-it.slack.com/archives/G01CTUC8LSU/p1797588996378709?thread_ts=1797509956.405699&cid=G01CTUC8LSU
+  return (
+    <Warning
+      date={parsed.length === 0 ? undefined : min(parsed)}
+      warningThreshold={TWO_YEARS_AGO}
+      dangerThreshold={THREE_YEARS_AGO}
+    />
+  );
 };
