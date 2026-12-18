@@ -1,29 +1,33 @@
-import { isAfter, isValid } from 'date-fns';
+import { isBefore } from 'date-fns';
 import { InfoBox } from '@/components/info-box/info-box';
 
 interface Props {
   date: Date | undefined;
-  threshhold: Date | undefined;
+  warningThreshold?: Date;
+  dangerThreshold?: Date;
   className?: string;
 }
 
-export const Warning = ({ date, threshhold, className }: Props) => {
-  if (date === undefined || threshhold === undefined) {
+export const Warning = ({ date, warningThreshold, dangerThreshold, className }: Props) => {
+  if (date === undefined) {
     return null;
   }
 
-  // An unparsable date is not an old date - the field shows its own error.
-  if (!isValid(date)) {
-    return null;
+  if (dangerThreshold !== undefined && isBefore(date, dangerThreshold)) {
+    return (
+      <InfoBox variant="danger" className={className}>
+        Du har satt en dato som ligger veldig langt tilbake i tid. Er du sikker på at du har fylt ut riktig dato?
+      </InfoBox>
+    );
   }
 
-  if (isAfter(date, threshhold)) {
-    return null;
+  if (warningThreshold !== undefined && isBefore(date, warningThreshold)) {
+    return (
+      <InfoBox variant="warning" className={className}>
+        Du har satt en dato som ligger langt tilbake i tid. Er du sikker på at du har fylt ut riktig dato?
+      </InfoBox>
+    );
   }
 
-  return (
-    <InfoBox className={className} variant="warning">
-      Du har satt en dato som ligger langt tilbake i tid. Er du sikker på at du har fylt ut riktig dato?
-    </InfoBox>
-  );
+  return null;
 };

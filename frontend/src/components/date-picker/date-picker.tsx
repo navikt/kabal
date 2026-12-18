@@ -19,7 +19,8 @@ interface Props {
   size: 'small' | 'medium';
   toDate?: Date;
   value: string | null;
-  warningThreshhold?: Date;
+  warningThreshold?: Date;
+  dangerThreshold?: Date;
   className?: string;
   hideLabel?: boolean;
   autoFocus?: boolean;
@@ -38,7 +39,8 @@ export const DatePicker = ({
   toDate = new Date(),
   value,
   size,
-  warningThreshhold,
+  warningThreshold,
+  dangerThreshold,
   className,
   hideLabel,
   autoFocus,
@@ -213,7 +215,7 @@ export const DatePicker = ({
         autoFocus={autoFocus}
         style={{ width }}
       />
-      <Warning date={selected} threshhold={warningThreshhold} className="mt-2" />
+      <Warning date={selected} warningThreshold={warningThreshold} dangerThreshold={dangerThreshold} className="mt-2" />
     </DSDatePicker>
   );
 };
