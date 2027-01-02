@@ -1,4 +1,4 @@
-FROM europe-north1-docker.pkg.dev/cgr-nav/pull-through/nav.no/node:26-slim@sha256:5cfc508deca5f25fbafad5547a2077fe7f11d93218f96eca23a34a276549b56d
+FROM europe-north1-docker.pkg.dev/cgr-nav/pull-through/nav.no/node:26-slim@sha256:cd363ad4d34cbf0038925bd5db8d89011722daf64cbac3b84f39db180517b07b
 
 ENV NODE_ENV=production
 ENV NPM_CONFIG_CACHE=/tmp
